@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NostraKriuDle - Clásico</title>
+
+
+<link rel="stylesheet" href="style.css?v=20260603_reset_pruebas_1780519427" />
+</head>
+<body>
+  <main class="app">
+    <header class="hero">
+      <div class="top-controls">
+        <button id="botonOpciones" class="icon-button gear-button" type="button" aria-label="Abrir opciones" aria-expanded="false">⚙</button>
+        <button id="botonSilenciar" class="mute-circle" type="button" aria-label="Silenciar música">🔊</button>
+
+        <div id="menuOpciones" class="options-menu" hidden>
+          <div class="options-title">Opciones</div>
+          <label class="volume-control" for="controlVolumen">
+            <span>Volumen</span>
+            <input id="controlVolumen" type="range" min="0" max="100" value="35" />
+          </label>
+          <button id="botonDebug" class="option-action" type="button">Mostrar respuesta</button>
+        </div>
+      </div>
+
+      <img class="logo-img" src="logo.png?v=20260603_reset_pruebas_1780519427" alt="NostraKriuDle" />
+      <div class="subtitle">Modo clásico: adivina la persona secreta de Nostra Kriu</div>
+    </header>
+
+    <section class="mode-bar" aria-label="Modos de juego">
+      <a class="mode" href="index.html" title="Inicio">🏠</a>
+      <div class="mode active" title="Modo clásico">?</div>
+      <a class="mode" href="frases.html" title="Modo frases">💬</a>
+      <a class="mode" href="emoji.html" title="Modo emojis">🧩</a>
+      <div class="mode" title="Próximamente">🎩</div>
+    </section>
+
+    <section class="stats-box">
+      <div class="stat">
+        <span class="stat-number" id="contadorIntentos">0</span>
+        <span class="stat-label">intentos</span>
+      </div>
+      <div class="stat flame">
+        <span class="stat-number">0</span>
+        <span class="stat-label">racha</span>
+      </div>
+      <div class="stat">
+        <span class="stat-number" id="contadorPersonas">0</span>
+        <span class="stat-label">personas</span>
+      </div>
+      <div class="stat help" id="abrirAyuda">?</div>
+    </section>
+
+
+
+    <section class="card intro-card">
+      <h1>¡Adivina la persona secreta!</h1>
+      <p id="textoEstado">Escribe cualquier nombre para empezar.</p>
+    </section>
+
+    <section class="lives-card" aria-label="Intentos restantes">
+      <div class="lives-title">Intentos restantes</div>
+      <div id="corazones" class="hearts" aria-live="polite"></div>
+    </section>
+
+    <section id="pistaBox" class="hint-box" hidden aria-live="polite"></section>
+
+    <section class="search-card">
+      <div class="input-wrapper">
+        <input id="inputNombre" type="text" placeholder="Escribe el nombre..." autocomplete="off" />
+        <div id="sugerencias" class="suggestions" hidden></div>
+      </div>
+      <button id="botonProbar" class="send-button" aria-label="Probar nombre">➤</button>
+    </section>
+
+    <section class="legend">
+      <span><b class="dot green"></b> Exacto</span>
+      <span><b class="dot orange"></b> Cerca / parcial</span>
+      <span><b class="dot red"></b> No coincide</span>
+      <span><b class="arrow-sample">↑ / ↓</b> La respuesta correcta está por encima o por debajo</span>
+    </section>
+
+    <section class="table-wrap">
+      <table id="tablaIntentos" aria-label="Tabla de intentos">
+        <thead>
+          <tr>
+            <th>Nombre</th>
+            <th>Género</th>
+            <th>Trabajo</th>
+            <th>Personalidad</th>
+            <th>Pareja</th>
+            <th>Rizz lvl</th>
+            <th>Casa</th>
+            <th>Elo</th>
+            <th>Autismo</th>
+            <th>Va de cara</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </section>
+  </main>
+
+  <dialog id="modalAyuda" class="modal">
+    <h2>Cómo jugar</h2>
+    <p>Introduce una persona del grupo. Cada intento compara sus categorías con la persona secreta.</p>
+    <ul>
+      <li><b>Verde:</b> coincide exacto.</li>
+      <li><b>Naranja:</b> está cerca o pertenece a una categoría parecida.</li>
+      <li><b>Rojo:</b> no coincide.</li>
+      <li><b>Flecha ↑:</b> el valor correcto es superior.</li>
+      <li><b>Flecha ↓:</b> el valor correcto es inferior.</li>
+      <li><b>Corazones:</b> tienes 5 intentos.</li>
+      <li><b>Pista:</b> al tercer fallo se revela una característica que aún no haya salido en verde.</li>
+    </ul>
+    <button id="cerrarAyuda">Cerrar</button>
+  </dialog>
+
+  <audio id="audioJugando" src="audio/jugando.mp3" preload="auto" loop></audio>
+
+  <script src="datos.js?v=20260603_reset_pruebas_1780519427"></script>
+  <script src="emoji-data.js?v=20260603_reset_pruebas_1780519427"></script>
+  <script src="daily.js?v=20260603_reset_pruebas_1780519427"></script>
+  <script src="script.js?v=20260603_reset_pruebas_1780519427"></script>
+</body>
+</html>

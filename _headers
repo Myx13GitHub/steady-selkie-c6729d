@@ -1,0 +1,20 @@
+/*
+  Cache-Control: no-cache
+
+/*.html
+  Cache-Control: no-cache, no-store, must-revalidate
+
+/*.js
+  Cache-Control: no-cache, no-store, must-revalidate
+
+/*.css
+  Cache-Control: no-cache, no-store, must-revalidate
+
+/*.csv
+  Cache-Control: no-cache, no-store, must-revalidate
+
+/*.png
+  Cache-Control: no-cache
+
+/*.ico
+  Cache-Control: no-cache
